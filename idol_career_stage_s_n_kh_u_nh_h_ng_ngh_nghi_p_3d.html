@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nghiên cứu ảnh hưởng của văn hoá thần tượng đến định hướng nghề nghiệp của học sinh cấp THPT | IDOL-CAREER STAGE</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            stage: {
+              dark: '#090d16',
+              navy: '#111827',
+              velvet: '#8b1528',
+              crimson: '#b91c1c',
+              gold: '#f59e0b',
+              lightgold: '#fde047',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --mouse-x: 50%;
+      --mouse-y: 30%;
+    }
+
+    body {
+      background-color: #090d16;
+      color: #f8fafc;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
+
+    /* Chữ nổi 3D Ánh Kim Sân Khấu */
+    .gold-3d-text {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 35%, #f59e0b 70%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #451a03) drop-shadow(0 10px 20px rgba(245, 158, 11, 0.35));
+    }
+
+    .gold-border-glow {
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.12), inset 0 0 15px rgba(245, 158, 11, 0.08);
+    }
+
+    /* Màn nhung đỏ sân khấu 3D ở trên cùng */
+    .velvet-valance {
+      background: repeating-linear-gradient(
+        90deg,
+        #580a16 0px,
+        #9f1229 22px,
+        #be123c 35px,
+        #7f1d1d 50px,
+        #4c0519 70px
+      );
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), inset 0 -4px 10px rgba(253, 224, 71, 0.4);
+      border-bottom: 3px solid #f59e0b;
+      position: relative;
+    }
+
+    .velvet-scallops {
+      height: 22px;
+      background-image: radial-gradient(circle at 35px 0, #8b1528 32px, #f59e0b 33px, #f59e0b 35px, transparent 36px);
+      background-size: 70px 26px;
+      background-repeat: repeat-x;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.7));
+    }
+
+    /* Rèm nhung 2 bên có hiệu ứng mở màn 3D */
+    .curtain-left, .curtain-right {
+      background: repeating-linear-gradient(
+        90deg,
+        #450711 0%,
+        #881326 12%,
+        #b91c1c 22%,
+        #5e0b18 35%
+      );
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+    }
+
+    .curtain-open .curtain-left {
+      transform: translateX(-82%) skewX(-2deg);
+    }
+    .curtain-open .curtain-right {
+      transform: translateX(82%) skewX(2deg);
+    }
+
+    /* Luồng đèn Spotlight tương tác */
+    .spotlight-overlay {
+      background: radial-gradient(
+        circle 420px at var(--mouse-x) var(--mouse-y),
+        rgba(253, 224, 71, 0.13),
+        rgba(185, 28, 28, 0.05) 45%,
+        transparent 75%
+      );
+      pointer-events: none;
+    }
+
+    /* Chùm tia sáng rọi từ đỉnh sân khấu */
+    .stage-beam-left {
+      background: linear-gradient(180deg, rgba(253, 224, 71, 0.22) 0%, rgba(253, 224, 71, 0.02) 75%, transparent 100%);
+      clip-path: polygon(45% 0%, 55% 0%, 88% 100%, 12% 100%);
+      animation: beamSwayLeft 7s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    .stage-beam-right {
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.18) 0%, rgba(253, 224, 71, 0.02) 75%, transparent 100%);
+      clip-path: polygon(45% 0%, 55% 0%, 92% 100%, 8% 100%);
+      animation: beamSwayRight 8s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    @keyframes beamSwayLeft {
+      0% { transform: rotate(-14deg); }
+      100% { transform: rotate(10deg); }
+    }
+    @keyframes beamSwayRight {
+      0% { transform: rotate(14deg); }
+      100% { transform: rotate(-10deg); }
+    }
+
+    /* Hiệu ứng Thẻ 3D Tilt */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(245, 158, 11, 0.25);
+    }
+    .tilt-inner {
+      transform: translateZ(28px);
+    }
+
+    /* Hiệu ứng Lật Thẻ 3D (Flip Card) */
+    .flip-container {
+      perspective: 1400px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-container.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Tấm Vé Vàng VIP 3D */
+    .vip-ticket {
+      background: linear-gradient(135deg, #1e1508 0%, #3b2608 35%, #19120b 70%, #451a03 100%);
+      border: 2px solid #fbbf24;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(245, 158, 11, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .vip-ticket::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 40%,
+        rgba(253, 224, 71, 0.18) 50%,
+        transparent 60%
+      );
+      animation: ticketShine 4s infinite linear;
+      pointer-events: none;
+    }
+    @keyframes ticketShine {
+      0% { transform: translateX(-30%) translateY(-30%); }
+      100% { transform: translateX(30%) translateY(30%); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #b91c1c, #f59e0b);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Canvas hạt bụi ánh sáng sân khấu 3D -->
+  <canvas id="stageParticles" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+  
+  <!-- Lớp ánh đèn Spotlight di chuyển theo chuột -->
+  <div id="spotlightLayer" class="fixed inset-0 z-10 spotlight-overlay"></div>
+
+  <!-- Thanh diềm màn nhung đỏ phía trên cùng -->
+  <div class="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+    <div class="h-3 velvet-valance"></div>
+    <div class="velvet-scallops opacity-95"></div>
+  </div>
+
+  <!-- Thanh điều hướng sang trọng (Navbar) -->
+  <header class="sticky top-0 z-40 pt-4 px-3 sm:px-6 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto bg-[#0b1120]/90 backdrop-blur-xl border border-amber-500/30 rounded-2xl px-4 sm:px-6 py-3 shadow-[0_10px_35px_rgba(0,0,0,0.8)] flex items-center justify-between">
+      <!-- Logo Huy Hiệu Tròn Ánh Vàng -->
+      <a href="#trang-chu" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-red-800 p-[2px] shadow-[0_0_15px_rgba(245,158,11,0.5)] group-hover:scale-105 transition-transform">
+          <div class="w-full h-full rounded-full bg-[#090d16] flex items-center justify-center">
+            <i class="fa-solid fa-star text-amber-400 text-lg animate-pulse"></i>
+          </div>
+        </div>
+        <div>
+          <span class="font-serif font-extrabold text-base sm:text-lg tracking-wider gold-3d-text block leading-none">
+            IDOL-CAREER
+          </span>
+          <span class="text-[10px] sm:text-xs tracking-[0.22em] text-amber-200/80 uppercase font-semibold">
+            Spotlight Stage 3D
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <ul class="hidden lg:flex items-center gap-5 text-xs font-bold tracking-wider uppercase text-slate-200">
+        <li><a href="#trang-chu" class="hover:text-amber-400 transition-colors py-1 border-b-2 border-amber-400 text-amber-300">Trang chủ</a></li>
+        <li><a href="#co-so-khoa-hoc" class="hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent hover:border-amber-400">Cơ sở khoa học</a></li>
+        <li><a href="#goc-nhin" class="hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent hover:border-amber-400">Tác động 2 chiều</a></li>
+        <li><a href="#bai-test" class="hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent hover:border-amber-400">Bài test định hướng</a></li>
+        <li><a href="#kho-nghe" class="hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent hover:border-amber-400">Bản đồ nghề</a></li>
+        <li><a href="#thong-ke-khkt" class="hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent hover:border-amber-400">Số liệu KHKT</a></li>
+      </ul>
+
+      <!-- Nút CTA & Menu Mobile -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#bai-test" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:from-amber-500 hover:to-amber-400 hover:text-slate-950 text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl border border-amber-300/50 shadow-[0_0_20px_rgba(220,38,38,0.4)] transition-all">
+          <i class="fa-solid fa-ticket"></i>
+          <span>Nhận Vé Định Hướng</span>
+        </a>
+        <button id="mobileMenuBtn" aria-label="Mở menu" class="lg:hidden w-10 h-10 rounded-xl bg-slate-800/80 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Dropdown Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 bg-[#0d1424]/95 backdrop-blur-xl border border-amber-500/30 rounded-2xl p-4 shadow-2xl">
+      <ul class="flex flex-col gap-3 text-sm font-bold uppercase tracking-wider text-slate-200">
+        <li><a href="#trang-chu" class="mobile-link block py-2 px-3 rounded-lg hover:bg-amber-500/10 text-amber-300">Trang chủ</a></li>
+        <li><a href="#co-so-khoa-hoc" class="mobile-link block py-2 px-3 rounded-lg hover:bg-amber-500/10">Cơ sở khoa học</a></li>
+        <li><a href="#goc-nhin" class="mobile-link block py-2 px-3 rounded-lg hover:bg-amber-500/10">Tác động 2 chiều</a></li>
+        <li><a href="#bai-test" class="mobile-link block py-2 px-3 rounded-lg hover:bg-amber-500/10">Bài test định hướng</a></li>
+        <li><a href="#kho-nghe" class="mobile-link block py-2 px-3 rounded-lg hover:bg-amber-500/10">Bản đồ nghề</a></li>
+        <li><a href="#thong-ke-khkt" class="mobile-link block py-2 px-3 rounded-lg hover:bg-amber-500/10">Số liệu KHKT</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION: SÂN KHẤU 3D ==================== -->
+  <section id="trang-chu" class="relative min-h-[90vh] flex items-center justify-center pt-10 pb-20 px-4 overflow-hidden">
+    <!-- Hai luồng đèn Spotlight chiếu rọi -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="stage-beam-left absolute top-0 left-[15%] w-[45%] h-full"></div>
+      <div class="stage-beam-right absolute top-0 right-[15%] w-[45%] h-full"></div>
+    </div>
+
+    <!-- Hai rèm nhung đỏ hai bên sân khấu -->
+    <div id="heroStageWrapper" class="relative z-20 max-w-6xl w-full mx-auto rounded-3xl border-2 border-amber-500/40 bg-gradient-to-b from-[#130912]/90 via-[#0b1120]/95 to-[#090d16] shadow-[0_30px_90px_rgba(0,0,0,0.95)] overflow-hidden curtain-open">
+      <!-- Rèm trái & phải trang trí -->
+      <div class="curtain-left hidden md:block absolute top-0 bottom-0 left-0 w-36 z-30 pointer-events-none border-r-2 border-amber-400/50"></div>
+      <div class="curtain-right hidden md:block absolute top-0 bottom-0 right-0 w-36 z-30 pointer-events-none border-l-2 border-amber-400/50"></div>
+
+      <!-- Sàn sân khấu phản chiếu ánh vàng phía dưới -->
+      <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-amber-500/15 via-red-900/10 to-transparent pointer-events-none"></div>
+
+      <div class="relative z-20 px-6 sm:px-12 md:px-20 py-14 sm:py-20 text-center">
+        <!-- Nút điều khiển màn nhung sân khấu 3D -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-black/65 border border-amber-400/40 rounded-full px-4 py-1.5 mb-8 shadow-lg">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+          <span class="text-xs sm:text-sm font-semibold text-amber-200 tracking-wide">
+            DỰ ÁN NGHIÊN CỨU KHOA HỌC KỸ THUẬT CẤP THPT
+          </span>
+          <button id="toggleCurtainBtn" class="ml-1 text-[11px] bg-red-800 hover:bg-red-700 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-400/40 transition cursor-pointer">
+            <i class="fa-solid fa-masks-theater mr-1"></i>Kéo/Mở màn
+          </button>
+        </div>
+
+        <!-- Tiêu đề chính nổi khối 3D (Căn chỉnh thoáng, đúng chính tả) -->
+        <h1 style="font-size: clamp(1.55rem, 3.2vw, 2.75rem); line-height: 1.5; letter-spacing: 0.03em;" class="font-serif font-black max-w-4xl mx-auto mb-7 px-2 uppercase">
+          <span class="block text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+            ẢNH HƯỞNG CỦA VĂN HOÁ THẦN TƯỢNG
+          </span>
+          <span class="block gold-3d-text mt-2 sm:mt-3">
+            ĐẾN ĐỊNH HƯỚNG NGHỀ NGHIỆP CỦA HỌC SINH CẤP 3
+          </span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed mb-8">
+          Sản phẩm thực nghiệm tương tác 3D giúp học sinh THPT giải mã lý do hâm mộ, nhận diện năng lực bản thân và chuyển hóa cảm hứng từ thần tượng thành lộ trình nghề nghiệp vững chắc.
+        </p>
+
+        <!-- Khung thông tin Nhóm tác giả & GVHD -->
+        <div class="max-w-2xl mx-auto mb-10 px-5 py-4 rounded-2xl bg-gradient-to-r from-red-950/75 via-amber-950/45 to-red-950/75 border border-amber-400/40 shadow-lg">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm leading-relaxed">
+            <div class="text-amber-100">
+              <span class="text-amber-400 font-bold uppercase tracking-wider text-[11px] block">Nhóm tác giả</span>
+              <span class="font-semibold">Phan Thị Thuý Nga (11B) &amp; Trần Phương Vy (11B)</span>
+              <span class="text-amber-200/85 block text-xs mt-0.5">Trường THPT Thực Nghiệm</span>
+            </div>
+            <div class="hidden sm:block w-px h-10 bg-amber-500/30"></div>
+            <div class="text-amber-100">
+              <span class="text-amber-400 font-bold uppercase tracking-wider text-[11px] block">Giáo viên hướng dẫn</span>
+              <span class="font-semibold text-base text-amber-200">GVHD: Nguyễn Thu Hằng</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cụm nút hành động chính -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#bai-test" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-extrabold text-sm sm:text-base px-8 py-4 rounded-2xl shadow-[0_10px_30px_rgba(245,158,11,0.45)] hover:scale-105 transition-transform">
+            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+            <span>BẮT ĐẦU BÀI TEST ĐỊNH HƯỚNG</span>
+          </a>
+          <a href="#kho-nghe" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-red-950/70 hover:bg-red-900/80 text-amber-200 font-bold text-sm sm:text-base px-7 py-4 rounded-2xl border border-amber-500/40 transition-all">
+            <i class="fa-solid fa-compass"></i>
+            <span>KHÁM PHÁ NGHỀ HẬU TRƯỜNG</span>
+          </a>
+        </div>
+
+        <!-- Chỉ số thống kê nhanh -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-3xl mx-auto mt-14 pt-8 border-t border-amber-500/20">
+          <div class="text-center">
+            <div class="text-xl sm:text-3xl font-extrabold text-amber-400">2 Luồng</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Test chuyên biệt THPT</div>
+          </div>
+          <div class="text-center border-x border-amber-500/20">
+            <div class="text-xl sm:text-3xl font-extrabold text-rose-400">Bandura + RIASEC</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Cơ sở tâm lý hướng nghiệp</div>
+          </div>
+          <div class="text-center">
+            <div class="text-xl sm:text-3xl font-extrabold text-amber-300">VIP 3D</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Tấm vé định hướng cá nhân</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 0: CƠ SỞ KHOA HỌC & PHƯƠNG PHÁP LUẬN ==================== -->
+  <section id="co-so-khoa-hoc" class="relative z-20 py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400 block mb-2">Nền Tảng Học Thuật Của Đề Tài</span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl gold-3d-text">
+          Cơ Sở Khoa Học & Phương Pháp Luận
+        </h2>
+        <p class="text-slate-300 max-w-3xl mx-auto mt-3 text-sm sm:text-base">
+          Hệ thống đánh giá trong dự án <strong class="text-amber-300">“Nghiên cứu ảnh hưởng của văn hoá thần tượng đến định hướng nghề nghiệp của học sinh cấp THPT”</strong> được xây dựng trên sự giao thoa của hai học thuyết tâm lý – hướng nghiệp kinh điển:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Mô hình 1: Albert Bandura -->
+        <div class="tilt-card bg-gradient-to-br from-[#141d33] to-[#0b101d] rounded-3xl p-7 gold-border-glow">
+          <div class="tilt-inner">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Cơ Sở Tâm Lý Học Hành Vi</span>
+                <h3 class="text-xl font-bold text-white">Thuyết Học Tập Xã Hội (Albert Bandura)</h3>
+              </div>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+              Học sinh THPT ở giai đoạn hình thành bản sắc cá nhân thường học hỏi thái độ, kỷ luật và chuẩn mực nghề nghiệp thông qua việc <strong>quan sát hình mẫu lý tưởng (Role Model)</strong>.
+            </p>
+            <div class="bg-black/45 rounded-2xl p-4 border border-amber-500/25 text-xs text-slate-200 space-y-2">
+              <div><strong class="text-amber-300">• Cơ chế chuyển hóa:</strong> Chú ý (Attention) → Ghi nhớ (Retention) → Tái hiện hành vi (Reproduction) → Động lực tự thân (Motivation).</div>
+              <div><strong class="text-amber-300">• Ứng dụng vào bài test:</strong> Khai thác chính lý do học sinh ngưỡng mộ thần tượng để bóc tách giá trị nghề nghiệp cốt lõi mà các em đang khao khát.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mô hình 2: Holland RIASEC -->
+        <div class="tilt-card bg-gradient-to-br from-[#21101d] to-[#0b101d] rounded-3xl p-7 border border-rose-500/40 shadow-[0_0_25px_rgba(225,29,72,0.12)]">
+          <div class="tilt-inner">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-center text-rose-400 text-xl">
+                <i class="fa-solid fa-compass-drafting"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Cơ Sở Hướng Nghiệp Chuẩn Hóa</span>
+                <h3 class="text-xl font-bold text-white">Mô Hình Mật Mã Holland (RIASEC)</h3>
+              </div>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+              Quy đổi hành vi tương tác và góc nhìn hâm mộ của học sinh đối với thần tượng sang 6 nhóm xu hướng nghề nghiệp đặc trưng của John Holland:
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-black/45 border border-slate-800"><strong class="text-rose-300">A - Nghệ thuật:</strong> Thẩm mỹ, biểu diễn, concept</div>
+              <div class="p-2.5 rounded-xl bg-black/45 border border-slate-800"><strong class="text-amber-300">E - Quản lý:</strong> Chiến lược, lãnh đạo, kinh doanh</div>
+              <div class="p-2.5 rounded-xl bg-black/45 border border-slate-800"><strong class="text-emerald-300">S - Xã hội:</strong> Kết nối, truyền thông, thấu cảm</div>
+              <div class="p-2.5 rounded-xl bg-black/45 border border-slate-800"><strong class="text-sky-300">I - Nghiên cứu:</strong> Phân tích dữ liệu, logic, công nghệ</div>
+              <div class="p-2.5 rounded-xl bg-black/45 border border-slate-800"><strong class="text-purple-300">R - Kỹ thuật:</strong> Vận hành âm thanh, ánh sáng 3D</div>
+              <div class="p-2.5 rounded-xl bg-black/45 border border-slate-800"><strong class="text-yellow-300">C - Nghiệp vụ:</strong> Tổ chức, pháp lý, hợp đồng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: GÓC NHÌN KHOA HỌC 2 CHIỀU (FLIP CARDS 3D) ==================== -->
+  <section id="goc-nhin" class="relative z-20 py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400 block mb-2">Góc Nhìn Khoa Học & Khách Quan</span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl gold-3d-text">
+          Tác Động Hai Chiều Của Văn Hóa Thần Tượng
+        </h2>
+        <p class="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+          Chạm hoặc bấm vào từng tấm thẻ 3D bên dưới để lật mở mặt sau — nơi phân tích ranh giới giữa <span class="text-emerald-400 font-semibold">Động lực phát triển</span> và <span class="text-rose-400 font-semibold">Ảo tưởng hào quang</span>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Flip Card 1 -->
+        <div class="flip-container h-80 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <!-- Mặt trước -->
+            <div class="flip-front bg-gradient-to-br from-[#131c31] to-[#0b101d] p-7 gold-border-glow flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-xl mb-5">
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Mặt Tích Cực #01</span>
+                <h3 class="text-xl font-bold text-white mt-1">Hiệu Ứng Hình Mẫu (Role Model)</h3>
+                <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                  Hành trình nỗ lực, kỷ luật thép và tư duy cầu tiến của thần tượng trở thành ngọn hải đăng giúp học sinh THPT xác lập mục tiêu sống và tự giác rèn luyện bản thân.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-amber-300 font-semibold pt-4 border-t border-slate-800">
+                <span>Bấm để lật xem góc khuất</span>
+                <i class="fa-solid fa-rotate"></i>
+              </div>
+            </div>
+            <!-- Mặt sau -->
+            <div class="flip-back bg-gradient-to-br from-[#2d0c16] to-[#12070c] p-7 border border-rose-500/50 flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400 text-xl mb-5">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Rủi Ro Cần Tránh #01</span>
+                <h3 class="text-xl font-bold text-white mt-1">Bẫy "Ảo Tưởng Hào Quang"</h3>
+                <p class="text-slate-200 text-sm mt-3 leading-relaxed">
+                  Chỉ nhìn thấy 5 phút tỏa sáng trên sân khấu mà bỏ qua 10.000 giờ tập luyện khắc nghiệt, dẫn đến chọn nghề theo cảm tính hoặc bỏ bê kiến thức nền tảng phổ thông.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-rose-300 font-semibold pt-4 border-t border-rose-900/60">
+                <span>Bấm để quay lại</span>
+                <i class="fa-solid fa-rotate-left"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flip Card 2 -->
+        <div class="flip-container h-80 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front bg-gradient-to-br from-[#131c31] to-[#0b101d] p-7 gold-border-glow flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl mb-5">
+                  <i class="fa-solid fa-language"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Mặt Tích Cực #02</span>
+                <h3 class="text-xl font-bold text-white mt-1">Kích Hoạt Kỹ Năng Thực Chiến</h3>
+                <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                  Vì yêu thích thần tượng, nhiều học sinh chủ động học ngoại ngữ (Anh, Hàn, Trung, Nhật), tự học dựng video, thiết kế poster, quản lý fanpage và viết nội dung truyền thông.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-amber-300 font-semibold pt-4 border-t border-slate-800">
+                <span>Bấm để lật xem góc khuất</span>
+                <i class="fa-solid fa-rotate"></i>
+              </div>
+            </div>
+            <div class="flip-back bg-gradient-to-br from-[#2d0c16] to-[#12070c] p-7 border border-rose-500/50 flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400 text-xl mb-5">
+                  <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Rủi Ro Cần Tránh #02</span>
+                <h3 class="text-xl font-bold text-white mt-1">Xao Nhãng & Lệch Chuẩn Giá Trị</h3>
+                <p class="text-slate-200 text-sm mt-3 leading-relaxed">
+                  Sa đà vào tranh cãi mạng xã hội ("cày view", "war fandom") làm tiêu tốn thời gian vàng của tuổi 16–18, suy giảm sức khỏe tinh thần và kết quả học tập.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-rose-300 font-semibold pt-4 border-t border-rose-900/60">
+                <span>Bấm để quay lại</span>
+                <i class="fa-solid fa-rotate-left"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flip Card 3 -->
+        <div class="flip-container h-80 cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front bg-gradient-to-br from-[#131c31] to-[#0b101d] p-7 gold-border-glow flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400 text-xl mb-5">
+                  <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Mặt Tích Cực #03</span>
+                <h3 class="text-xl font-bold text-white mt-1">Mở Rộng Bản Đồ Nghề Nghiệp Mới</h3>
+                <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                  Giúp học sinh nhận ra: bên cạnh việc đứng trên sân khấu, còn hàng chục nghề hấp dẫn như Đạo diễn sáng tạo, PR, Luật giải trí, Tâm lý học, Công nghệ sân khấu 3D...
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-amber-300 font-semibold pt-4 border-t border-slate-800">
+                <span>Bấm để lật xem góc khuất</span>
+                <i class="fa-solid fa-rotate"></i>
+              </div>
+            </div>
+            <div class="flip-back bg-gradient-to-br from-[#2d0c16] to-[#12070c] p-7 border border-rose-500/50 flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400 text-xl mb-5">
+                  <i class="fa-solid fa-user-slash"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Rủi Ro Cần Tránh #03</span>
+                <h3 class="text-xl font-bold text-white mt-1">Đánh Mất Bản Sắc Cá Nhân</h3>
+                <p class="text-slate-200 text-sm mt-3 leading-relaxed">
+                  Sao chép rập khuôn con đường của thần tượng mà không đối chiếu với năng lực học thuật, tính cách và điều kiện thực tế của bản thân.
+                </p>
+              </div>
+              <div class="flex items-center justify-between text-xs text-rose-300 font-semibold pt-4 border-t border-rose-900/60">
+                <span>Bấm để quay lại</span>
+                <i class="fa-solid fa-rotate-left"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: HỆ THỐNG BÀI TEST ĐỊNH HƯỚNG 2 LUỒNG ==================== -->
+  <section id="bai-test" class="relative z-20 py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400 block mb-2">Trạm Giải Mã Sân Khấu</span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl gold-3d-text">
+          Bài Test Định Hướng Nghề Nghiệp Qua Thần Tượng
+        </h2>
+        <p class="text-slate-300 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+          Hãy chọn tấm vé phù hợp với trạng thái hiện tại của bạn để bước vào phòng phân tích chuyên biệt.
+        </p>
+      </div>
+
+      <!-- MÀN HÌNH 0: CHỌN 1 TRONG 2 LUỒNG (2 TẤM VÉ VÀNG 3D) -->
+      <div id="testGateway" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Tấm vé Luồng 1 -->
+        <div class="tilt-card bg-gradient-to-br from-[#1d1118] via-[#121829] to-[#0a0f1c] rounded-3xl p-8 border-2 border-amber-400/50 relative overflow-hidden flex flex-col justify-between group">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/25 transition"></div>
+          <div class="tilt-inner">
+            <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5">
+              <i class="fa-solid fa-door-open"></i>
+              <span>LUỒNG 01 • KIỂM CHỨNG & LỘ TRÌNH</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-white mb-3">
+              "Tớ Đã Có Định Hướng Nghề Nghiệp"
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Dành cho học sinh THPT đã nhắm tới một ngành/nghề yêu thích. Hệ thống sẽ đối chiếu ngành nghề đó với hình mẫu thần tượng bạn ngưỡng mộ, chỉ ra <strong class="text-amber-300">bẫy tâm lý cần tránh</strong> và đề xuất <strong class="text-amber-300">4 nhóm năng lực cần chuẩn bị ngay</strong>.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-8">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-amber-400"></i> Khai thác điểm chạm truyền cảm hứng từ thần tượng</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-amber-400"></i> Đánh giá độ cộng hưởng giữa Hình mẫu & Ngành chọn</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-amber-400"></i> Xuất bảng 4 năng lực cốt lõi + Tấm Vé Vàng VIP 3D</li>
+            </ul>
+          </div>
+          <button onclick="startFlow(1)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-yellow-400 hover:to-amber-300 text-slate-950 font-extrabold text-sm uppercase tracking-wider shadow-lg transition cursor-pointer">
+            Chọn Luồng 1: Kiểm Chứng Định Hướng <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+
+        <!-- Tấm vé Luồng 2 -->
+        <div class="tilt-card bg-gradient-to-br from-[#230c15] via-[#121829] to-[#0a0f1c] rounded-3xl p-8 border-2 border-rose-500/50 relative overflow-hidden flex flex-col justify-between group">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-rose-500/15 rounded-full blur-2xl group-hover:bg-rose-500/30 transition"></div>
+          <div class="tilt-inner">
+            <div class="inline-flex items-center gap-2 bg-rose-500/15 border border-rose-400/40 text-rose-300 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5">
+              <i class="fa-solid fa-compass"></i>
+              <span>LUỒNG 02 • GIẢI MÃ DNA HÂM MỘ</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-white mb-3">
+              "Tớ Chưa Có Định Hướng Rõ Ràng"
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Bạn chưa biết mình hợp nghề gì? Đừng lo! Lý do bạn yêu thích một thần tượng chính là tấm gương phản chiếu giá trị và thế mạnh tiềm ẩn bên trong bạn. Hãy trả lời 6 câu hỏi để tìm ra <strong class="text-rose-300">Top 3 ngành nghề phù hợp nhất</strong>.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-8">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-rose-400"></i> Phân tích lý do sâu xa khiến bạn ngưỡng mộ thần tượng</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-rose-400"></i> Nhận diện DNA Nghề nghiệp & Top 3 ngành gợi ý</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-rose-400"></i> Lộ trình chuẩn bị năng lực THPT + Tấm Vé Vàng VIP 3D</li>
+            </ul>
+          </div>
+          <button onclick="startFlow(2)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-red-700 via-rose-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-sm uppercase tracking-wider shadow-lg transition cursor-pointer">
+            Chọn Luồng 2: Giải Mã Định Hướng <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== KHU VỰC LÀM TEST LUỒNG 1 ==================== -->
+      <div id="flow1Container" class="hidden bg-[#0e1526]/95 border border-amber-400/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Luồng 01 • Đã Có Định Hướng</span>
+            <h3 class="font-serif text-2xl font-bold text-white">Đối Chiếu Hình Mẫu & Lộ Trình Năng Lực</h3>
+          </div>
+          <button onclick="resetToGateway()" class="text-xs font-semibold text-slate-400 hover:text-amber-300 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700 cursor-pointer">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Đổi luồng test
+          </button>
+        </div>
+
+        <form id="flow1Form" class="space-y-8">
+          <!-- Thông tin cá nhân & Thần tượng -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Tên hoặc biệt danh của bạn *</label>
+              <input type="text" id="f1UserName" required placeholder="VD: Minh Anh - Lớp 11A2" class="w-full bg-slate-900/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Tên thần tượng bạn ngưỡng mộ nhất *</label>
+              <input type="text" id="f1IdolName" required placeholder="VD: Sơn Tùng M-TP, Jennie, Khánh Vy, Faker..." class="w-full bg-slate-900/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <!-- Lý do cốt lõi hâm mộ thần tượng -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Lý do cốt lõi khiến bạn ngưỡng mộ thần tượng này là gì? *</label>
+            <input type="text" id="f1IdolReason" required placeholder="VD: Sự kỷ luật luyện tập không bỏ cuộc, tư duy sáng tạo độc bản, khả năng ngoại ngữ lưu loát..." class="w-full bg-slate-900/90 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+          </div>
+
+          <!-- Chọn nhóm hình mẫu thần tượng -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-3">1. Thần tượng của bạn thuộc nhóm hình mẫu nào nhất?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="f1IdolArchetypeGroup">
+              <label class="cursor-pointer">
+                <input type="radio" name="f1Archetype" value="performer" class="peer hidden" checked>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 transition text-sm">
+                  <div class="font-bold text-white"><i class="fa-solid fa-microphone-lines text-amber-400 mr-2"></i>Nghệ sĩ biểu diễn</div>
+                  <div class="text-xs text-slate-400 mt-1">Ca sĩ, diễn viên, vũ công, nhạc công</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="f1Archetype" value="creator" class="peer hidden">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 transition text-sm">
+                  <div class="font-bold text-white"><i class="fa-solid fa-video text-rose-400 mr-2"></i>Nhà sáng tạo / Streamer</div>
+                  <div class="text-xs text-slate-400 mt-1">YouTuber, TikToker, MC, Podcaster</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="f1Archetype" value="entrepreneur" class="peer hidden">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 transition text-sm">
+                  <div class="font-bold text-white"><i class="fa-solid fa-briefcase text-emerald-400 mr-2"></i>Doanh nhân / CEO</div>
+                  <div class="text-xs text-slate-400 mt-1">Nhà sáng lập, nhà sản xuất, lãnh đạo</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="f1Archetype" value="activist" class="peer hidden">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 transition text-sm">
+                  <div class="font-bold text-white"><i class="fa-solid fa-earth-asia text-sky-400 mr-2"></i>Diễn giả / Hoạt động XH</div>
+                  <div class="text-xs text-slate-400 mt-1">Người truyền cảm hứng, đại sứ cộng đồng</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="f1Archetype" value="athlete" class="peer hidden">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 transition text-sm">
+                  <div class="font-bold text-white"><i class="fa-solid fa-trophy text-yellow-400 mr-2"></i>VĐV / Tuyển thủ Esports</div>
+                  <div class="text-xs text-slate-400 mt-1">Thi đấu đỉnh cao, kỷ luật & chiến thuật</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="f1Archetype" value="scholar" class="peer hidden">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 transition text-sm">
+                  <div class="font-bold text-white"><i class="fa-solid fa-graduation-cap text-purple-400 mr-2"></i>Chuyên gia / Học giả</div>
+                  <div class="text-xs text-slate-400 mt-1">Nhà khoa học, bác sĩ, tác giả, giảng viên</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bước 2: Nhóm ngành mục tiêu & nghề cụ thể -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">2. Nhóm ngành nghề bạn đang hướng tới *</label>
+              <select id="f1CareerField" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                <option value="media">Truyền thông – Marketing – Quan hệ công chúng</option>
+                <option value="art">Nghệ thuật – Thiết kế – Sáng tạo nội dung</option>
+                <option value="business">Kinh doanh – Quản trị – Tài chính – Logistics</option>
+                <option value="law">Luật – Ngoại giao – Khoa học xã hội</option>
+                <option value="tech">Công nghệ thông tin – Kỹ thuật – AI & Dữ liệu</option>
+                <option value="health">Y dược – Tâm lý học – Chăm sóc sức khỏe</option>
+                <option value="edu">Sư phạm – Ngôn ngữ – Giáo dục</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Nghề nghiệp cụ thể bạn mơ ước *</label>
+              <input type="text" id="f1SpecificJob" required placeholder="VD: Chuyên viên PR, Bác sĩ tâm lý, Kỹ sư phần mềm..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <!-- Bước 3: 4 câu hỏi khai thác Điểm chạm thần tượng -->
+          <div class="space-y-5">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-amber-300">3. Khai thác "Điểm Chạm Thần Tượng" của bạn</h4>
+            
+            <!-- Q1 -->
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+              <p class="font-semibold text-white text-sm mb-3">Câu 1: Thần tượng truyền cảm hứng cho bạn mạnh mẽ nhất ở khía cạnh nào?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q1" value="discipline" checked class="accent-amber-400">
+                  <span>Sự kỷ luật thép, vượt qua thất bại và nỗ lực không ngừng</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q1" value="creativity" class="accent-amber-400">
+                  <span>Tư duy sáng tạo độc bản, dám khác biệt và bứt phá</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q1" value="communication" class="accent-amber-400">
+                  <span>Khả năng giao tiếp, ngoại ngữ và kết nối cộng đồng</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q1" value="strategy" class="accent-amber-400">
+                  <span>Tầm nhìn chiến lược, cách xây dựng thương hiệu cá nhân</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+              <p class="font-semibold text-white text-sm mb-3">Câu 2: Cách bạn thường tiêu thụ và tương tác với nội dung của thần tượng là gì?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q2" value="analyze" checked class="accent-amber-400">
+                  <span>Xem hậu trường (behind-the-scenes), phân tích cách ekip vận hành</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q2" value="create" class="accent-amber-400">
+                  <span>Tự tay edit video, dịch sub, vẽ fanart hoặc viết bài phân tích</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q2" value="learn" class="accent-amber-400">
+                  <span>Nghe phỏng vấn/podcast của họ để học tư duy và ngoại ngữ</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q2" value="casual" class="accent-amber-400">
+                  <span>Xem giải trí để xả stress sau giờ học căng thẳng</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+              <p class="font-semibold text-white text-sm mb-3">Câu 3: Thói quen tích cực nào bạn đã áp dụng vào việc học nhờ thần tượng?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q3" value="time" checked class="accent-amber-400">
+                  <span>Lập thời gian biểu khoa học, kiên trì hoàn thành mục tiêu ngày</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q3" value="lang" class="accent-amber-400">
+                  <span>Luyện ngoại ngữ và kỹ năng thuyết trình tự tin trước đám đông</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q3" value="portfolio" class="accent-amber-400">
+                  <span>Tập làm dự án nhỏ, tham gia CLB ngoại khóa ở trường</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q3" value="notyet" class="accent-amber-400">
+                  <span>Chưa áp dụng nhiều, mới dừng ở mức ngưỡng mộ tinh thần</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+              <p class="font-semibold text-white text-sm mb-3">Câu 4: Rào cản lớn nhất của bạn hiện tại trên hành trình tới nghề mơ ước?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q4" value="roadmap" checked class="accent-amber-400">
+                  <span>Chưa biết cần chuẩn bị kỹ năng và tổ hợp môn học gì từ cấp 3</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q4" value="focus" class="accent-amber-400">
+                  <span>Dễ xao nhãng bởi mạng xã hội, thiếu kỷ luật tự học</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q4" value="confidence" class="accent-amber-400">
+                  <span>Sợ áp lực cạnh tranh và tự ti về năng lực bản thân</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer hover:border-amber-400/50">
+                  <input type="radio" name="f1q4" value="family" class="accent-amber-400">
+                  <span>Khó thuyết phục gia đình vì bố mẹ lo nghề thiếu ổn định</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-extrabold text-base uppercase tracking-wider shadow-[0_10px_30px_rgba(245,158,11,0.4)] hover:scale-[1.01] transition cursor-pointer">
+            <i class="fa-solid fa-sparkles mr-2"></i> Phân Tích Kết Quả & Xuất Vé Vàng VIP
+          </button>
+        </form>
+      </div>
+
+      <!-- ==================== KHU VỰC LÀM TEST LUỒNG 2 ==================== -->
+      <div id="flow2Container" class="hidden bg-[#140d1b]/95 border border-rose-500/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Luồng 02 • Chưa Có Định Hướng</span>
+            <h3 class="font-serif text-2xl font-bold text-white">Giải Mã "DNA Nghề Nghiệp" Ẩn Sau Lý Do Hâm Mộ</h3>
+          </div>
+          <button onclick="resetToGateway()" class="text-xs font-semibold text-slate-400 hover:text-amber-300 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700 cursor-pointer">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Đổi luồng test
+          </button>
+        </div>
+
+        <form id="flow2Form" class="space-y-7">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-rose-300 mb-2">Tên hoặc biệt danh của bạn *</label>
+              <input type="text" id="f2UserName" required placeholder="VD: Gia Huy - 10D1" class="w-full bg-slate-900/90 border border-slate-700 focus:border-rose-400 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-rose-300 mb-2">Thần tượng bạn yêu thích nhất hiện nay *</label>
+              <input type="text" id="f2IdolName" required placeholder="VD: Taylor Swift, HIEUTHUHAI, JungKook, Độ Mixi..." class="w-full bg-slate-900/90 border border-slate-700 focus:border-rose-400 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <!-- 6 Câu hỏi trắc nghiệm tâm lý hành vi hâm mộ -->
+          <div id="flow2QuestionsList" class="space-y-5"></div>
+
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-red-700 via-rose-600 to-amber-500 text-white font-extrabold text-base uppercase tracking-wider shadow-[0_10px_30px_rgba(225,29,72,0.4)] hover:scale-[1.01] transition cursor-pointer">
+            <i class="fa-solid fa-wand-sparkles mr-2"></i> Giải Mã Nghề Nghiệp Phù Hợp & Nhận Vé VIP
+          </button>
+        </form>
+      </div>
+
+      <!-- ==================== KHU VỰC HIỂN THỊ KẾT QUẢ & TẤM VÉ VÀNG VIP 3D ==================== -->
+      <div id="testResultSection" class="hidden mt-8 space-y-10 animate-fadeIn">
+        <!-- Banner tiêu đề kết quả -->
+        <div class="bg-gradient-to-r from-red-950/90 via-[#151c31] to-amber-950/80 border border-amber-400/50 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <span id="resFlowBadge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400 text-slate-950 mb-2">
+                KẾT QUẢ PHÂN TÍCH CHUYÊN SÂU
+              </span>
+              <h3 id="resMainTitle" class="font-serif text-2xl sm:text-3xl font-extrabold text-white">
+                Hồ Sơ Định Hướng Nghề Nghiệp Của Bạn
+              </h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="resetToGateway()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-600 cursor-pointer">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Làm lại bài test
+              </button>
+            </div>
+          </div>
+
+          <!-- Phân tích cộng hưởng & Bẫy tâm lý -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-slate-950/75 border border-emerald-500/35 rounded-2xl p-5">
+              <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm uppercase tracking-wider mb-2">
+                <i class="fa-solid fa-bolt"></i>
+                <span id="resInsightHeading">Phân Tích Cộng Hưởng Hình Mẫu</span>
+              </div>
+              <p id="resInsightBody" class="text-slate-200 text-sm leading-relaxed"></p>
+            </div>
+
+            <div class="bg-slate-950/75 border border-rose-500/35 rounded-2xl p-5">
+              <div class="flex items-center gap-2 text-rose-400 font-bold text-sm uppercase tracking-wider mb-2">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Bẫy Tâm Lý Cần Tránh & Lời Khuyên Thực Tế</span>
+              </div>
+              <p id="resTrapBody" class="text-slate-200 text-sm leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Top 3 ngành nghề đề xuất (Dành cho Luồng 2 hoặc mở rộng Luồng 1) -->
+          <div class="mb-8">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-amber-300 mb-3">
+              <i class="fa-solid fa-briefcase mr-2"></i><span id="resJobsTitle">Ngành Nghề Trọng Tâm & Hướng Mở Rộng</span>
+            </h4>
+            <div id="resJobsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Bảng đề xuất 4 nhóm năng lực cốt lõi cần chuẩn bị ngay từ bậc THPT -->
+          <div>
+            <h4 class="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">
+              <i class="fa-solid fa-layer-group mr-2"></i>Lộ Trình 4 Nhóm Năng Lực Cốt Lõi Cần Chuẩn Bị Ngay Từ Bậc THPT
+            </h4>
+            <div id="resCompetenciesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- TẤM VÉ VÀNG VIP 3D CÓ THỂ XOAY GÓC & LƯU ẢNH -->
+        <div class="text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400 mb-4">
+            <i class="fa-solid fa-crown mr-1"></i> Tấm Vé Vàng Định Hướng Cá Nhân Hóa (Di chuột để xoay 3D)
+          </p>
+          
+          <div id="vipTicketCard" class="tilt-card vip-ticket max-w-2xl mx-auto rounded-3xl p-6 sm:p-8 text-left">
+            <div class="tilt-inner">
+              <!-- Header vé -->
+              <div class="flex items-center justify-between border-b border-dashed border-amber-400/50 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-black text-lg">
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <div>
+                    <div class="font-serif font-black text-amber-300 text-lg tracking-wider">IDOL-CAREER VIP PASS</div>
+                    <div class="text-[11px] text-amber-200/80 leading-snug">Đề tài KHKT: Nghiên cứu ảnh hưởng của văn hoá thần tượng đến định hướng nghề nghiệp của học sinh cấp THPT</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0 ml-2">
+                  <span id="ticketCode" class="font-mono text-xs bg-amber-400/20 text-amber-300 px-2.5 py-1 rounded border border-amber-400/40">#STAGE-2026</span>
+                </div>
+              </div>
+
+              <!-- Nội dung vé -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <div class="bg-black/40 rounded-xl p-3.5 border border-amber-500/25">
+                  <div class="text-[10px] uppercase tracking-wider text-amber-400/80">Chủ nhân tấm vé</div>
+                  <div id="ticketUserName" class="font-bold text-white text-base mt-0.5">Học sinh THPT</div>
+                </div>
+                <div class="bg-black/40 rounded-xl p-3.5 border border-amber-500/25">
+                  <div class="text-[10px] uppercase tracking-wider text-amber-400/80">Nguồn cảm hứng (Idol)</div>
+                  <div id="ticketIdolName" class="font-bold text-amber-300 text-base mt-0.5">Thần tượng</div>
+                </div>
+              </div>
+
+              <div class="bg-black/45 rounded-xl p-4 border border-amber-500/30 mb-5">
+                <div class="text-[10px] uppercase tracking-wider text-amber-400/80">DNA Nghề Nghiệp & Mục Tiêu Trọng Tâm</div>
+                <div id="ticketCareerGroup" class="font-serif font-extrabold text-xl text-amber-300 mt-1">Nhóm Kiến Tạo & Truyền Thông</div>
+                <div id="ticketTopSkills" class="text-xs text-slate-200 mt-2 leading-relaxed"></div>
+              </div>
+
+              <!-- Footer vé -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-dashed border-amber-400/40 text-[11px] text-amber-200/80">
+                <span><i class="fa-solid fa-quote-left mr-1 text-amber-400"></i> Biến sự ngưỡng mộ thành năng lực thực chiến</span>
+                <span class="font-mono tracking-widest">||||| |||| ||| |||||</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nút tương tác tấm vé -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <button onclick="tiltTicketRandom()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs uppercase tracking-wider border border-amber-400/40 transition cursor-pointer">
+              <i class="fa-solid fa-cube mr-1.5"></i> Đổi Góc Nhìn 3D
+            </button>
+            <button onclick="downloadTicketTxt()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition cursor-pointer">
+              <i class="fa-solid fa-download mr-1.5"></i> Lưu Hồ Sơ Định Hướng (.TXT)
+            </button>
+          </div>
+          <div id="ticketToast" class="hidden mt-3 text-xs font-semibold text-emerald-400"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: BẢN ĐỒ NGHỀ NGHIỆP "HẬU TRƯỜNG & ÁNH ĐÈN" ==================== -->
+  <section id="kho-nghe" class="relative z-20 py-20 px-4 bg-gradient-to-b from-transparent via-[#0d1323]/80 to-transparent">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400 block mb-2">Idol Ecosystem • Mở Rộng Tư Duy Chọn Nghề</span>
+        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl md:text-5xl gold-3d-text">
+          Bản Đồ Nghề Nghiệp "Hậu Trường & Ánh Đèn"
+        </h2>
+        <p class="text-slate-300 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+          Để một thần tượng tỏa sáng 3 phút trên sân khấu cần tới cả một bộ máy chuyên nghiệp phía sau. Bạn thấy mình hợp với vị trí nào?
+        </p>
+      </div>
+
+      <!-- Bộ lọc nhóm nghề -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+        <button onclick="filterCareers('all')" class="career-filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950 cursor-pointer">Tất cả (6 nghề)</button>
+        <button onclick="filterCareers('creative')" class="career-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-amber-400 cursor-pointer">Sáng tạo & Sân khấu</button>
+        <button onclick="filterCareers('strategy')" class="career-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-amber-400 cursor-pointer">Chiến lược & Pháp lý</button>
+        <button onclick="filterCareers('tech')" class="career-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-amber-400 cursor-pointer">Công nghệ & Dữ liệu</button>
+      </div>
+
+      <div id="careerMapGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div data-cat="strategy" class="career-card tilt-card bg-[#0f1629]/90 rounded-2xl p-6 gold-border-glow flex flex-col justify-between">
+          <div class="tilt-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400 text-lg">
+                <i class="fa-solid fa-bullhorn"></i>
+              </span>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">Truyền thông • PR</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Chuyên Viên PR & Xử Lý Khủng Hoảng</h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              Xây dựng hình ảnh công chúng, viết thông cáo báo chí, kết nối truyền thông và bảo vệ uy tín nghệ sĩ khi có sự cố mạng xã hội.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] text-amber-200/90">
+            <strong>Tổ hợp THPT gợi ý:</strong> D01, C00, D14 • Kỹ năng viết, tâm lý đám đông, ngoại ngữ.
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div data-cat="creative" class="career-card tilt-card bg-[#0f1629]/90 rounded-2xl p-6 gold-border-glow flex flex-col justify-between">
+          <div class="tilt-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-center text-rose-400 text-lg">
+                <i class="fa-solid fa-clapperboard"></i>
+              </span>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300">Nghệ thuật • Đạo diễn</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Đạo Diễn Sáng Tạo & Concept Sân Khấu</h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              Lên ý tưởng chủ đề album, MV, ánh sáng, trang phục và câu chuyện xuyên suốt giúp màn trình diễn chạm tới cảm xúc khán giả.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] text-amber-200/90">
+            <strong>Tổ hợp THPT gợi ý:</strong> H00, V00, D01 • Tư duy thẩm mỹ, kể chuyện (Storytelling).
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div data-cat="strategy" class="career-card tilt-card bg-[#0f1629]/90 rounded-2xl p-6 gold-border-glow flex flex-col justify-between">
+          <div class="tilt-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-sky-400 text-lg">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </span>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300">Pháp lý • Kinh doanh</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Luật Sư Bản Quyền & Sở Hữu Trí Tuệ</h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              Đàm phán hợp đồng biểu diễn, bảo vệ bản quyền âm nhạc, hình ảnh thương mại và quyền lợi pháp lý cho người sáng tạo.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] text-amber-200/90">
+            <strong>Tổ hợp THPT gợi ý:</strong> A01, D01, C00 • Tư duy phản biện, tiếng Anh pháp lý.
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div data-cat="tech" class="career-card tilt-card bg-[#0f1629]/90 rounded-2xl p-6 gold-border-glow flex flex-col justify-between">
+          <div class="tilt-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center text-purple-400 text-lg">
+                <i class="fa-solid fa-cubes"></i>
+              </span>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300">Công nghệ • Visual 3D</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Thiết Kế Đồ Họa 3D & Kỹ Xảo AR/VR</h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              Tạo hình sân khấu ảo, hiệu ứng LED 3D, thần tượng ảo (Virtual Idol) và trải nghiệm tương tác số cho các concert quy mô lớn.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] text-amber-200/90">
+            <strong>Tổ hợp THPT gợi ý:</strong> A00, A01, H01 • Toán hình học, Tin học, phần mềm đồ họa.
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div data-cat="tech" class="career-card tilt-card bg-[#0f1629]/90 rounded-2xl p-6 gold-border-glow flex flex-col justify-between">
+          <div class="tilt-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-lg">
+                <i class="fa-solid fa-chart-line"></i>
+              </span>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">Dữ liệu • Marketing</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Chuyên Viên Phân Tích Dữ Liệu Khán Giả</h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              Đo lường xu hướng nghe nhạc, hành vi cộng đồng fan trên nền tảng số để đề xuất chiến lược phát hành sản phẩm hiệu quả.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] text-amber-200/90">
+            <strong>Tổ hợp THPT gợi ý:</strong> A00, A01, D07 • Tư duy thống kê, Excel/Python cơ bản.
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div data-cat="strategy" class="career-card tilt-card bg-[#0f1629]/90 rounded-2xl p-6 gold-border-glow flex flex-col justify-between">
+          <div class="tilt-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-400/40 flex items-center justify-center text-orange-400 text-lg">
+                <i class="fa-solid fa-user-tie"></i>
+              </span>
+              <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300">Quản trị • Điều hành</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Quản Lý Nghệ Sĩ (Talent Manager)</h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-4">
+              Điều phối lịch trình, đàm phán nhãn hàng, chăm sóc sức khỏe tinh thần và hoạch định lộ trình phát triển dài hạn cho nghệ sĩ.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-[11px] text-amber-200/90">
+            <strong>Tổ hợp THPT gợi ý:</strong> D01, A01 • Quản lý thời gian, giao tiếp & đàm phán.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3.5: BẢNG THỐNG KÊ DỮ LIỆU THỰC NGHIỆM KHKT ==================== -->
+  <section id="thong-ke-khkt" class="relative z-20 py-16 px-4">
+    <div class="max-w-6xl mx-auto bg-[#0d1424]/95 border border-amber-400/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Dữ Liệu Thực Nghiệm Trực Tiếp</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            Bảng Tổng Hợp Kết Quả Khảo Sát Trải Nghiệm Web
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1 leading-relaxed">
+            Lưu trữ tự động mỗi lượt học sinh hoàn thành bài test phục vụ nghiên cứu của nhóm <strong class="text-amber-300">Phan Thị Thuý Nga &amp; Trần Phương Vy (11B - THPT Thực Nghiệm)</strong> • <strong class="text-amber-200">GVHD: Nguyễn Thu Hằng</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button onclick="exportResearchCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow transition cursor-pointer">
+            <i class="fa-solid fa-file-csv mr-1.5"></i> Xuất Số Liệu (.CSV)
+          </button>
+          <button onclick="clearResearchLogs()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-900/80 text-slate-300 hover:text-rose-200 font-bold text-xs uppercase tracking-wider border border-slate-700 transition cursor-pointer">
+            <i class="fa-solid fa-trash-can mr-1.5"></i> Xóa dữ liệu mẫu
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Chỉ số tổng quan -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Tổng lượt học sinh tham gia test</div>
+          <div id="statTotalCount" class="text-2xl font-black text-amber-400 mt-1">0</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Tỷ lệ đã có định hướng vs. chưa có</div>
+          <div id="statFlowRatio" class="text-lg font-extrabold text-rose-400 mt-1">0% / 0%</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Nhóm DNA nghề nghiệp phổ biến nhất</div>
+          <div id="statTopGroup" class="text-sm font-bold text-emerald-400 mt-1.5">Chưa có dữ liệu</div>
+        </div>
+      </div>
+
+      <!-- Bảng dữ liệu -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-800">
+        <table class="w-full text-left text-xs text-slate-300">
+          <thead class="bg-slate-950 text-amber-300 uppercase tracking-wider border-b border-slate-800">
+            <tr>
+              <th class="py-3.5 px-4">Thời gian</th>
+              <th class="py-3.5 px-4">Học sinh</th>
+              <th class="py-3.5 px-4">Phân luồng</th>
+              <th class="py-3.5 px-4">Thần tượng & Lý do</th>
+              <th class="py-3.5 px-4">Định hướng / DNA Nghề nghiệp</th>
+            </tr>
+          </thead>
+          <tbody id="researchLogsBody" class="divide-y divide-slate-800/80 bg-slate-900/50">
+            <tr>
+              <td colspan="5" class="py-6 px-4 text-center text-slate-500">Chưa có lượt làm bài test nào được ghi nhận. Hãy hoàn thành bài test ở trên để xem dữ liệu cập nhật trực tiếp!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: THỬ THÁCH "IDOL MINDSET" 7 NGÀY ==================== -->
+  <section id="goc-du-an" class="relative z-20 py-20 px-4">
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-[#161022] via-[#0e1526] to-[#1a0d14] border border-amber-400/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Hành Động Thực Tiễn</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            Thử Thách "Idol Mindset" 7 Ngày Rèn Luyện
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1">
+            Tích chọn các thói quen tích cực bạn đã thực hiện để chuyển hóa cảm hứng thần tượng thành năng lực học tập!
+          </p>
+        </div>
+        <div class="bg-black/50 border border-amber-400/40 rounded-2xl px-4 py-3 text-center shrink-0">
+          <div id="habitPercent" class="text-2xl font-black text-amber-400">0%</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Tiến độ rèn luyện</div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ -->
+      <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700 mb-6">
+        <div id="habitProgressBar" class="h-full bg-gradient-to-r from-red-600 via-amber-500 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+      </div>
+
+      <!-- Danh sách checklist -->
+      <div id="habitChecklist" class="space-y-3">
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/40 cursor-pointer transition">
+          <input type="checkbox" class="habit-checkbox w-5 h-5 accent-amber-400 rounded">
+          <div class="text-sm">
+            <span class="font-bold text-white block">Ngày 1–2: Kỷ luật thời gian như lịch tập luyện</span>
+            <span class="text-xs text-slate-400">Hoàn thành trọn vẹn 45 phút tự học không chạm điện thoại trước khi xem nội dung giải trí.</span>
+          </div>
+        </label>
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/40 cursor-pointer transition">
+          <input type="checkbox" class="habit-checkbox w-5 h-5 accent-amber-400 rounded">
+          <div class="text-sm">
+            <span class="font-bold text-white block">Ngày 3–4: Học ngoại ngữ qua phỏng vấn / bài phát biểu của Idol</span>
+            <span class="text-xs text-slate-400">Ghi chép 10 từ vựng hoặc cấu trúc câu hay từ video phỏng vấn của thần tượng bạn yêu thích.</span>
+          </div>
+        </label>
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/40 cursor-pointer transition">
+          <input type="checkbox" class="habit-checkbox w-5 h-5 accent-amber-400 rounded">
+          <div class="text-sm">
+            <span class="font-bold text-white block">Ngày 5: Tìm hiểu 1 nghề nghiệp phía sau hậu trường</span>
+            <span class="text-xs text-slate-400">Đọc yêu cầu tuyển dụng hoặc tổ hợp xét tuyển đại học của một ngành trong hệ sinh thái thần tượng.</span>
+          </div>
+        </label>
+        <label class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/40 cursor-pointer transition">
+          <input type="checkbox" class="habit-checkbox w-5 h-5 accent-amber-400 rounded">
+          <div class="text-sm">
+            <span class="font-bold text-white block">Ngày 6–7: Thực hành kỹ năng cứng & Quản lý cảm xúc</span>
+            <span class="text-xs text-slate-400">Tự làm một sản phẩm nhỏ (slide thuyết trình, video ngắn, bài viết) và giữ thái độ văn minh trên mạng.</span>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER DỰ ÁN ==================== -->
+  <footer class="relative z-20 border-t border-amber-500/30 bg-[#060911] pt-12 pb-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="font-serif font-extrabold text-xl gold-3d-text">IDOL-CAREER STAGE</div>
+        <p class="text-xs sm:text-sm text-amber-200/95 font-semibold mt-2 max-w-2xl leading-relaxed">
+          Đề tài nghiên cứu khoa học cấp THPT: “Nghiên cứu ảnh hưởng của văn hoá thần tượng đến định hướng nghề nghiệp của học sinh cấp THPT”
+        </p>
+        <p class="text-xs sm:text-sm text-amber-300 mt-1.5 font-medium leading-relaxed">
+          Nhóm tác giả: <strong>Phan Thị Thuý Nga (11B)</strong> &amp; <strong>Trần Phương Vy (11B)</strong> — Trường THPT Thực Nghiệm • <strong>GVHD: Nguyễn Thu Hằng</strong>
+        </p>
+        <p class="text-xs text-slate-400 mt-1.5 max-w-2xl leading-relaxed">
+          Sản phẩm ứng dụng tương tác 3D hỗ trợ học sinh THPT nhận diện giá trị tích cực từ văn hóa thần tượng và xây dựng lộ trình phát triển năng lực nghề nghiệp.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="#trang-chu" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider transition">
+          <i class="fa-solid fa-arrow-up"></i> Lên đầu sân khấu
+        </a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-slate-900 text-center text-[11px] text-slate-500">
+      © 2026 Dự án KHKT • Nhóm tác giả: Phan Thị Thuý Nga &amp; Trần Phương Vy (11B - THPT Thực Nghiệm) • GVHD: Nguyễn Thu Hằng.
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC & HIỆU ỨNG 3D ==================== -->
+  <script>
+    // 1. HIỆU ỨNG BỤI ÁNH SÁNG SÂN KHẤU TRÊN CANVAS
+    const canvas = document.getElementById('stageParticles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Sparkle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.2 + 0.5;
+        this.speedY = -(Math.random() * 0.4 + 0.1);
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.alpha = Math.random() * 0.7 + 0.2;
+        this.color = Math.random() > 0.25 ? '253, 224, 71' : '244, 63, 94';
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        if (this.y < -10) {
+          this.y = canvas.height + 10;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 65; i++) particles.push(new Sparkle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 2. HIỆU ỨNG ĐÈN SPOTLIGHT THEO CHUỘT & 3D TILT CARDS
+    document.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+      document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+    });
+
+    function bindTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -7;
+          const rotateY = ((x - centerX) / centerX) * 7;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
+    bindTiltCards();
+
+    // 3. ĐIỀU KHIỂN MÀN NHUNG SÂN KHẤU & MOBILE MENU
+    const toggleCurtainBtn = document.getElementById('toggleCurtainBtn');
+    const heroStageWrapper = document.getElementById('heroStageWrapper');
+    toggleCurtainBtn.addEventListener('click', () => {
+      heroStageWrapper.classList.toggle('curtain-open');
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 4. DỮ LIỆU & CÂU HỎI CHO LUỒNG 2 (GIẢI MÃ LÝ DO HÂM MỘ)
+    const flow2Questions = [
+      {
+        q: "Câu 1: Điều gì ở thần tượng khiến bạn ngưỡng mộ và bị thu hút nhất?",
+        options: [
+          { text: "Khả năng sáng tạo nghệ thuật, biểu diễn cuốn hút và thẩm mỹ độc đáo", type: "creative" },
+          { text: "Tư duy bản lĩnh, cách làm chủ sự nghiệp và lãnh đạo đội ngũ", type: "strategy" },
+          { text: "Cách giao tiếp tinh tế, hoạt ngôn, truyền năng lượng tích cực tới mọi người", type: "comm" },
+          { text: "Sự chuyên nghiệp, kỷ luật chi tiết và câu chuyện vượt khó kiên trì", type: "tech" },
+          { text: "Sự ấm áp, thấu cảm và những hoạt động thiện nguyện chữa lành cộng đồng", type: "care" }
+        ]
+      },
+      {
+        q: "Câu 2: Nếu được gia nhập ekip của thần tượng trong 1 ngày, bạn muốn giữ vai trò gì?",
+        options: [
+          { text: "Thiết kế concept sân khấu, trang phục, quay dựng MV hoặc chụp ảnh", type: "creative" },
+          { text: "Quản lý lịch trình, đàm phán hợp đồng và lên kế hoạch phát triển thương hiệu", type: "strategy" },
+          { text: "Viết nội dung truyền thông, làm MC giao lưu hoặc quản lý cộng đồng fan", type: "comm" },
+          { text: "Phụ trách kỹ thuật âm thanh/ánh sáng 3D hoặc phân tích số liệu lượt xem", type: "tech" },
+          { text: "Chuyên viên chăm sóc sức khỏe tinh thần, dinh dưỡng và hỗ trợ hậu cần", type: "care" }
+        ]
+      },
+      {
+        q: "Câu 3: Khi thần tượng vướng vào một tin đồn sai sự thật, phản ứng đầu tiên của bạn là gì?",
+        options: [
+          { text: "Phân tích bằng chứng logic, tìm nguồn tin gốc để kiểm chứng đúng sai", type: "tech" },
+          { text: "Nghĩ ngay cách viết bài đính chính khéo léo để bảo vệ hình ảnh cho họ", type: "comm" },
+          { text: "Đánh giá tác động của sự việc tới các hợp đồng và chiến lược sắp tới", type: "strategy" },
+          { text: "Lo lắng cho tâm lý của thần tượng và gửi lời động viên tích cực", type: "care" },
+          { text: "Làm video tổng hợp khoảnh khắc đẹp để lan tỏa năng lượng tích cực", type: "creative" }
+        ]
+      },
+      {
+        q: "Câu 4: Sản phẩm hoặc hoạt động nào của thần tượng khiến bạn thích thú nhất?",
+        options: [
+          { text: "Các sân khấu trình diễn mãn nhãn, MV có cốt truyện và hình ảnh nghệ thuật", type: "creative" },
+          { text: "Các buổi phỏng vấn sâu sắc, podcast chia sẻ bài học thành công", type: "comm" },
+          { text: "Dự án kinh doanh riêng, thương hiệu thời trang hoặc công ty do họ sáng lập", type: "strategy" },
+          { text: "Video hậu trường tập luyện, quy trình sản xuất âm nhạc/công nghệ", type: "tech" },
+          { text: "Các chiến dịch cộng đồng, bảo vệ môi trường, hỗ trợ giáo dục", type: "care" }
+        ]
+      },
+      {
+        q: "Câu 5: Trong nhóm bạn thân ở lớp THPT, bạn thường là người như thế nào?",
+        options: [
+          { text: "Cây ý tưởng sáng tạo, hay làm slide đẹp, trang trí trại hoặc edit video lớp", type: "creative" },
+          { text: "Người đứng ra phân công công việc, tổ chức sự kiện và giữ kỷ luật nhóm", type: "strategy" },
+          { text: "Người kết nối mọi người, thuyết trình tự tin và hòa giải mâu thuẫn", type: "comm" },
+          { text: "Người giỏi giải quyết bài tập logic, sửa lỗi máy tính hoặc tìm tài liệu chuẩn", type: "tech" },
+          { text: "Người biết lắng nghe, hay cho bạn bè lời khuyên chân thành khi buồn", type: "care" }
+        ]
+      },
+      {
+        q: "Câu 6: Mục tiêu lớn nhất bạn muốn đạt được qua công việc tương lai là gì?",
+        options: [
+          { text: "Tạo ra những tác phẩm/sản phẩm mang dấu ấn thẩm mỹ riêng của bản thân", type: "creative" },
+          { text: "Tự chủ tài chính, điều hành dự án lớn và tạo ra giá trị kinh tế bền vững", type: "strategy" },
+          { text: "Có tiếng nói ảnh hưởng tích cực, kết nối văn hóa và con người", type: "comm" },
+          { text: "Làm chủ công nghệ hiện đại, giải quyết các bài toán phức tạp bằng tư duy", type: "tech" },
+          { text: "Giúp đỡ được nhiều người khỏe mạnh, hạnh phúc và phát triển hơn", type: "care" }
+        ]
+      }
+    ];
+
+    function renderFlow2Questions() {
+      const container = document.getElementById('flow2QuestionsList');
+      container.innerHTML = flow2Questions.map((item, idx) => `
+        <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
+          <p class="font-semibold text-white text-sm mb-3">${item.q}</p>
+          <div class="space-y-2 text-xs">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/75 border border-slate-800 cursor-pointer hover:border-rose-400/50 transition">
+                <input type="radio" name="f2q${idx}" value="${opt.type}" ${oIdx === 0 ? 'checked' : ''} class="accent-rose-500">
+                <span class="text-slate-200">${opt.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    renderFlow2Questions();
+
+    // 5. CHUYỂN ĐỔI GIỮA CÁC LUỒNG TEST
+    const testGateway = document.getElementById('testGateway');
+    const flow1Container = document.getElementById('flow1Container');
+    const flow2Container = document.getElementById('flow2Container');
+    const testResultSection = document.getElementById('testResultSection');
+
+    function startFlow(flowNumber) {
+      testGateway.classList.add('hidden');
+      testResultSection.classList.add('hidden');
+      if (flowNumber === 1) {
+        flow1Container.classList.remove('hidden');
+        flow2Container.classList.add('hidden');
+      } else {
+        flow2Container.classList.remove('hidden');
+        flow1Container.classList.add('hidden');
+      }
+      document.getElementById('bai-test').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetToGateway() {
+      flow1Container.classList.add('hidden');
+      flow2Container.classList.add('hidden');
+      testResultSection.classList.add('hidden');
+      testGateway.classList.remove('hidden');
+      document.getElementById('bai-test').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 6. KHO DỮ LIỆU PHÂN TÍCH NĂNG LỰC CHO TỪNG NHÓM NGÀNH
+    const careerDatabase = {
+      media: {
+        dnaTitle: "Nhóm Kết Nối & Truyền Thông Chiến Lược",
+        jobs: [
+          { title: "Chuyên viên PR & Thương hiệu", desc: "Xây dựng câu chuyện truyền cảm hứng và quản lý hình ảnh công chúng." },
+          { title: "Content Creator / Đạo diễn nội dung", desc: "Sáng tạo nội dung đa nền tảng, kịch bản truyền thông thu hút giới trẻ." },
+          { title: "Quản trị Truyền thông Sự kiện", desc: "Tổ chức concert, fanmeeting, chiến dịch quảng bá quy mô lớn." }
+        ],
+        competencies: [
+          { group: "1. Kiến thức nền tảng THPT", detail: "Chú trọng Ngữ văn (tư duy lập luận & viết), Tiếng Anh (IELTS 6.5+ để tiếp cận xu hướng quốc tế) và Giáo dục Kinh tế & Pháp luật." },
+          { group: "2. Kỹ năng cứng (Hard Skills)", detail: "Viết nội dung (Copywriting), dựng video cơ bản (CapCut/Premiere), thiết kế Canva/Photoshop và quản lý mạng xã hội." },
+          { group: "3. Kỹ năng mềm (Soft Skills)", detail: "Giao tiếp thuyết phục, tư duy phản biện trước tin giả và khả năng làm việc nhóm dưới áp lực deadline." },
+          { group: "4. Hoạt động ngoại khóa thực chiến", detail: "Tham gia Ban Truyền thông của trường/CLB, thử sức làm admin fanpage học thuật hoặc viết báo học đường." }
+        ],
+        trap: "Dễ nhầm lẫn giữa 'thích lướt mạng xã hội' với 'làm truyền thông chuyên nghiệp'. Nghề truyền thông đòi hỏi sự tỉnh táo, kỷ luật dữ liệu và trách nhiệm đạo đức phát ngôn rất cao."
+      },
+      art: {
+        dnaTitle: "Nhóm Kiến Tạo Thẩm Mỹ & Biểu Đạt Sáng Tạo",
+        jobs: [
+          { title: "Thiết kế Đồ họa & Visual Sân Khấu", desc: "Sáng tạo nhận diện hình ảnh, poster, sân khấu 3D và nghệ thuật thị giác." },
+          { title: "Nghệ sĩ Biểu diễn / Sản xuất Âm nhạc", desc: "Trực tiếp sáng tạo tác phẩm nghệ thuật và trình diễn chuyên nghiệp." },
+          { title: "Đạo diễn Sáng tạo (Creative Director)", desc: "Định hình phong cách thẩm mỹ tổng thể cho nghệ sĩ và nhãn hàng." }
+        ],
+        competencies: [
+          { group: "1. Kiến thức nền tảng THPT", detail: "Rèn luyện nền tảng Mỹ thuật/Âm nhạc (nếu thi khối H, V, N), Văn học để nuôi dưỡng chiều sâu cảm xúc và Tiếng Anh chuyên ngành." },
+          { group: "2. Kỹ năng cứng (Hard Skills)", detail: "Sử dụng thành thạo bộ công cụ Adobe (Illustrator, Photoshop), tư duy bố cục, màu sắc hoặc nhạc lý/thu âm cơ bản." },
+          { group: "3. Kỹ năng mềm (Soft Skills)", detail: "Chịu được phê bình sáng tạo, quản lý cảm xúc cá nhân và kỷ luật luyện tập bền bỉ mỗi ngày." },
+          { group: "4. Hoạt động ngoại khóa thực chiến", detail: "Xây dựng Portfolio cá nhân ngay từ lớp 10–11, nhận thiết kế ấn phẩm cho sự kiện trường hoặc biểu diễn văn nghệ." }
+        ],
+        trap: "Hào quang nghệ thuật thường che khuất sự đào thải khốc liệt và thu nhập bấp bênh giai đoạn đầu. Đừng chỉ dựa vào 'năng khiếu bẩm sinh' mà bỏ quên rèn luyện kỹ thuật bài bản."
+      },
+      business: {
+        dnaTitle: "Nhóm Chiến Lược, Quản Trị & Khởi Nghiệp",
+        jobs: [
+          { title: "Quản lý Nghệ sĩ (Talent Manager)", desc: "Hoạch định lộ trình sự nghiệp, đàm phán thương mại và điều phối ekip." },
+          { title: "Quản trị Kinh doanh & Marketing", desc: "Phát triển sản phẩm, nghiên cứu thị trường và tối ưu hóa mô hình kinh doanh." },
+          { title: "Chuyên viên Tài chính & Đầu tư Giải trí", desc: "Quản lý ngân sách dự án, tài trợ và dòng tiền cho các sự kiện lớn." }
+        ],
+        competencies: [
+          { group: "1. Kiến thức nền tảng THPT", detail: "Học chắc Toán học (tư duy định lượng), Tiếng Anh thương mại và môn Giáo dục Kinh tế & Pháp luật." },
+          { group: "2. Kỹ năng cứng (Hard Skills)", detail: "Sử dụng Excel/Google Sheets phân tích số liệu, lập kế hoạch dự án, kỹ năng thuyết trình gọi vốn/tài trợ." },
+          { group: "3. Kỹ năng mềm (Soft Skills)", detail: "Đàm phán thương lượng, lãnh đạo đội nhóm, quản lý thời gian và ra quyết định bình tĩnh." },
+          { group: "4. Hoạt động ngoại khóa thực chiến", detail: "Làm Trưởng ban Đối ngoại/Tài chính trong các CLB trường THPT, thử kinh doanh nhỏ hoặc tổ chức giải đấu." }
+        ],
+        trap: "Ngưỡng mộ sự giàu có và quyền lực của các CEO/Idol nhưng dễ bỏ qua sự tỉ mỉ với con số, hợp đồng và rủi ro tài chính. Hãy bắt đầu từ việc quản lý tốt thời gian và chi tiêu cá nhân."
+      },
+      law: {
+        dnaTitle: "Nhóm Tư Duy Phản Biện, Pháp Lý & Đối Ngoại",
+        jobs: [
+          { title: "Luật sư Bản quyền & Giải trí", desc: "Bảo vệ quyền sở hữu trí tuệ, hợp đồng nghệ sĩ và xử lý tranh chấp truyền thông." },
+          { title: "Chuyên viên Quan hệ Quốc tế / Ngoại giao", desc: "Kết nối hợp tác văn hóa, tổ chức giao lưu quốc tế đa phương." },
+          { title: "Nhà nghiên cứu Xã hội học & Chính sách", desc: "Phân tích xu hướng văn hóa giới trẻ và tác động xã hội." }
+        ],
+        competencies: [
+          { group: "1. Kiến thức nền tảng THPT", detail: "Đầu tư sâu Ngữ văn, Lịch sử, Địa lý, Giáo dục Kinh tế & Pháp luật cùng ngoại ngữ (Tiếng Anh/Trung/Hàn/Nhật)." },
+          { group: "2. Kỹ năng cứng (Hard Skills)", detail: "Đọc hiểu văn bản quy phạm, kỹ năng tranh biện (Debate), viết báo cáo phân tích và dịch thuật." },
+          { group: "3. Kỹ năng mềm (Soft Skills)", detail: "Lập luận sắc bén, giữ cái đầu lạnh khách quan, lắng nghe đa chiều và đạo đức nghề nghiệp." },
+          { group: "4. Hoạt động ngoại khóa thực chiến", detail: "Tham gia CLB Tranh biện, Mô phỏng Liên Hợp Quốc (MUN) hoặc các cuộc thi tìm hiểu pháp luật học đường." }
+        ],
+        trap: "Dễ bị cuốn vào các cuộc tranh cãi cảm tính trên mạng xã hội vì bảo vệ thần tượng. Người làm luật và đối ngoại cần sự công tâm, dựa trên bằng chứng và tôn trọng quy tắc."
+      },
+      tech: {
+        dnaTitle: "Nhóm Công Nghệ, Kỹ Thuật & Phân Tích Dữ Liệu",
+        jobs: [
+          { title: "Kỹ sư Phần mềm & Nền tảng Số", desc: "Phát triển ứng dụng kết nối cộng đồng, nền tảng streaming và AI." },
+          { title: "Chuyên viên Phân tích Dữ liệu (Data Analyst)", desc: "Khai thác dữ liệu hành vi khán giả để tối ưu chiến lược nội dung." },
+          { title: "Kỹ sư Âm thanh, Ánh sáng & Sân khấu 3D", desc: "Vận hành hệ thống công nghệ trình diễn hiện đại." }
+        ],
+        competencies: [
+          { group: "1. Kiến thức nền tảng THPT", detail: "Nền tảng vững chắc về Toán học, Vật lý, Tin học và Tiếng Anh đọc tài liệu kỹ thuật." },
+          { group: "2. Kỹ năng cứng (Hard Skills)", detail: "Tư duy thuật toán, lập trình cơ bản (Python/JavaScript), xử lý bảng tính và công cụ mô phỏng 3D." },
+          { group: "3. Kỹ năng mềm (Soft Skills)", detail: "Giải quyết vấn đề có hệ thống, kiên nhẫn gỡ lỗi (debugging) và tự học công nghệ mới liên tục." },
+          { group: "4. Hoạt động ngoại khóa thực chiến", detail: "Tham gia đội tuyển Tin học, CLB STEM/Robotics hoặc tự làm website/ứng dụng nhỏ phục vụ cộng đồng." }
+        ],
+        trap: "Ngành công nghệ thay đổi từng tháng, đòi hỏi sự tập trung sâu (Deep Work). Đừng để việc theo dõi tin tức giải trí ngắt quãng mạch tư duy giải quyết vấn đề của bạn."
+      },
+      health: {
+        dnaTitle: "Nhóm Thấu Cảm, Tâm Lý Học & Chữa Lành",
+        jobs: [
+          { title: "Chuyên viên Tâm lý Học đường & Nghệ sĩ", desc: "Hỗ trợ sức khỏe tinh thần, giải tỏa áp lực danh tiếng và lo âu tuổi teen." },
+          { title: "Bác sĩ / Chuyên gia Dinh dưỡng & Thể chất", desc: "Chăm sóc sức khỏe toàn diện và phục hồi thể lực chuyên sâu." },
+          { title: "Chuyên viên Công tác Xã hội & Cộng đồng", desc: "Điều phối các dự án thiện nguyện và hỗ trợ nhóm yếu thế." }
+        ],
+        competencies: [
+          { group: "1. Kiến thức nền tảng THPT", detail: "Chú trọng Sinh học, Hóa học, Toán (với khối Y Dược) hoặc Ngữ văn, Tiếng Anh (với ngành Tâm lý học)." },
+          { group: "2. Kỹ năng cứng (Hard Skills)", detail: "Sơ cứu cơ bản, kỹ năng lắng nghe tham vấn, đọc hiểu tài liệu khoa học sức khỏe." },
+          { group: "3. Kỹ năng mềm (Soft Skills)", detail: "Thấu cảm nhưng không bị cuốn theo cảm xúc tiêu cực của người khác, kiên nhẫn và bảo mật thông tin." },
+          { group: "4. Hoạt động ngoại khóa thực chiến", detail: "Tham gia tình nguyện Chữ thập đỏ, CLB Tâm lý học đường hoặc dự án hỗ trợ sức khỏe tinh thần THPT." }
+        ],
+        trap: "Thần tượng có thể là điểm tựa tinh thần tạm thời, nhưng không thể thay thế kiến thức khoa học và sự đồng hành chuyên môn. Hãy rèn luyện sự vững vàng nội tâm trước khi giúp đỡ người khác."
+      },
+      edu: {
+        dnaTitle: "Nhóm Ngôn Ngữ, Sư Phạm & Truyền Cảm Hứng Tri Thức",
+        jobs: [
+          { title: "Giảng viên / Giáo viên Ngoại ngữ", desc: "Truyền đạt kiến thức và khơi dậy niềm yêu thích ngôn ngữ cho thế hệ trẻ." },
+          { title: "Biên – Phiên dịch viên Quốc tế", desc: "Cầu nối ngôn ngữ trong các sự kiện giải trí, hội nghị và xuất bản." },
+          { title: "Chuyên viên Đào tạo Kỹ năng Mềm", desc: "Thiết kế chương trình phát triển bản thân và định hướng cho học sinh." }
+        ],
+        competencies: [
+          { group: "1. Kiến thức nền tảng THPT", detail: "Học sâu Ngữ văn, Ngoại ngữ (Tiếng Anh, Hàn, Trung, Nhật...) và kiến thức văn hóa – lịch sử." },
+          { group: "2. Kỹ năng cứng (Hard Skills)", detail: "Phát âm chuẩn, biên dịch phụ đề/tài liệu, thiết kế bài giảng trực quan và thuyết trình trước đám đông." },
+          { group: "3. Kỹ năng mềm (Soft Skills)", detail: "Kiên nhẫn, khả năng truyền đạt dễ hiểu, tư duy sư phạm tích cực và truyền cảm hứng." },
+          { group: "4. Hoạt động ngoại khóa thực chiến", detail: "Làm trợ giảng CLB tiếng Anh, dịch bài phỏng vấn/tài liệu học thuật hoặc gia sư tình nguyện cho bạn bè." }
+        ],
+        trap: "Học ngoại ngữ qua thần tượng giúp phản xạ nghe nói rất tự nhiên, nhưng để làm nghề chuyên nghiệp, bạn cần bổ sung ngữ pháp chuẩn mực và từ vựng học thuật."
+      }
+    };
+
+    // 7. XỬ LÝ SUBMIT LUỒNG 1 (ĐÃ CÓ ĐỊNH HƯỚNG)
+    document.getElementById('flow1Form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userName = document.getElementById('f1UserName').value.trim();
+      const idolName = document.getElementById('f1IdolName').value.trim();
+      const idolReason = document.getElementById('f1IdolReason').value.trim();
+      const archetype = document.querySelector('input[name="f1Archetype"]:checked').value;
+      const careerField = document.getElementById('f1CareerField').value;
+      const specificJob = document.getElementById('f1SpecificJob').value.trim();
+      const q1 = document.querySelector('input[name="f1q1"]:checked').value;
+      const q2 = document.querySelector('input[name="f1q2"]:checked').value;
+
+      const data = careerDatabase[careerField];
+      const archetypeNames = {
+        performer: "Nghệ sĩ biểu diễn",
+        creator: "Nhà sáng tạo nội dung",
+        entrepreneur: "Doanh nhân / CEO",
+        activist: "Diễn giả / Hoạt động xã hội",
+        athlete: "VĐV / Tuyển thủ Esports",
+        scholar: "Chuyên gia / Học giả"
+      };
+
+      const synergyText = `Bạn đang hướng tới nghề <strong>"${specificJob}"</strong> (${data.dnaTitle}) và lấy cảm hứng từ hình mẫu <strong>${idolName}</strong> (${archetypeNames[archetype]}) vì lý do: <em>"${idolReason}"</em>. Điểm sáng lớn nhất của bạn là biết chuyển hóa sự ngưỡng mộ thành động lực rèn luyện (${q1 === 'discipline' ? 'tinh thần kỷ luật' : q1 === 'creativity' ? 'tư duy sáng tạo' : q1 === 'communication' ? 'kỹ năng giao tiếp' : 'tầm nhìn chiến lược'}) và chủ động ${q2 === 'analyze' ? 'quan sát cách vận hành hậu trường' : q2 === 'create' ? 'tự tay thực hành sản phẩm sáng tạo' : q2 === 'learn' ? 'học hỏi tư duy & ngoại ngữ' : 'cân bằng cảm xúc sau giờ học'}.`;
+
+      renderResults({
+        flowType: "Luồng 1 (Đã có định hướng)",
+        flowLabel: "LUỒNG 01 • KIỂM CHỨNG ĐỊNH HƯỚNG",
+        mainTitle: `Lộ Trình Chinh Phục Nghề "${specificJob}"`,
+        userName,
+        idolName,
+        idolDetail: `${idolName} (${idolReason})`,
+        insightHeading: "Phân Tích Độ Cộng Hưởng Hình Mẫu & Nghề Mục Tiêu",
+        insightBody: synergyText,
+        trapBody: data.trap,
+        jobsTitle: `Nghề Mục Tiêu "${specificJob}" & Các Nhánh Mở Rộng Trong Hệ Sinh Thái`,
+        jobs: [
+          { title: `Mục tiêu chính: ${specificJob}`, desc: "Ngành nghề trọng tâm bạn đã chọn — hãy tập trung xây dựng năng lực cốt lõi ngay từ THPT." },
+          data.jobs[0],
+          data.jobs[1]
+        ],
+        competencies: data.competencies,
+        ticketCareer: `${specificJob} (${data.dnaTitle})`
+      });
+    });
+
+    // 8. XỬ LÝ SUBMIT LUỒNG 2 (CHƯA CÓ ĐỊNH HƯỚNG)
+    document.getElementById('flow2Form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userName = document.getElementById('f2UserName').value.trim();
+      const idolName = document.getElementById('f2IdolName').value.trim();
+
+      // Đếm điểm từng nhóm DNA nghề nghiệp
+      const scores = { creative: 0, strategy: 0, comm: 0, tech: 0, care: 0 };
+      for (let i = 0; i < flow2Questions.length; i++) {
+        const val = document.querySelector(`input[name="f2q${i}"]:checked`).value;
+        scores[val]++;
+      }
+
+      // Tìm nhóm điểm cao nhất
+      const topType = Object.keys(scores).reduce((a, b) => scores[a] >= scores[b] ? a : b);
+      const mapToDb = {
+        creative: 'art',
+        strategy: 'business',
+        comm: 'media',
+        tech: 'tech',
+        care: 'health'
+      };
+      const data = careerDatabase[mapToDb[topType]];
+
+      const reasonSummary = {
+        creative: "Bạn bị thu hút bởi cái đẹp, ý tưởng độc đáo và khả năng biểu đạt cảm xúc nghệ thuật của thần tượng. Bên trong bạn ẩn chứa tư duy thẩm mỹ và khát khao kiến tạo sản phẩm mang dấu ấn riêng.",
+        strategy: "Bạn ngưỡng mộ bản lĩnh làm chủ cuộc chơi, tầm nhìn dài hạn và cách thần tượng xây dựng sự nghiệp bền vững. Bạn có tố chất của nhà tổ chức, quản trị và dẫn dắt đội nhóm.",
+        comm: "Lý do bạn yêu thích thần tượng nằm ở năng lượng kết nối, khả năng truyền cảm hứng và ngôn ngữ tinh tế. Bạn sở hữu thế mạnh tự nhiên về giao tiếp, truyền thông và kết nối con người.",
+        tech: "Bạn quan sát thần tượng bằng lăng kính logic, chú ý tới quy trình tập luyện chi tiết, dữ liệu và công nghệ hậu trường. Bạn hợp với những ngành đòi hỏi tư duy hệ thống và phân tích sắc bén.",
+        care: "Điều chạm tới trái tim bạn ở thần tượng là sự ấm áp, thấu cảm và giá trị tích cực họ mang lại cho cộng đồng. Bạn có năng lực lắng nghe, chữa lành và hỗ trợ con người phát triển."
+      };
+
+      const shortDnaReason = {
+        creative: "Thu hút bởi thẩm mỹ & sáng tạo",
+        strategy: "Ngưỡng mộ tư duy chiến lược & bản lĩnh",
+        comm: "Ấn tượng khả năng giao tiếp & kết nối",
+        tech: "Quan tâm quy trình, dữ liệu & kỹ thuật",
+        care: "Cảm mến sự thấu cảm & giá trị cộng đồng"
+      };
+
+      renderResults({
+        flowType: "Luồng 2 (Chưa có định hướng)",
+        flowLabel: "LUỒNG 02 • GIẢI MÃ DNA HÂM MỘ",
+        mainTitle: `DNA Nghề Nghiệp Của Bạn: ${data.dnaTitle}`,
+        userName,
+        idolName,
+        idolDetail: `${idolName} (${shortDnaReason[topType]})`,
+        insightHeading: `Giải Mã Lý Do Bạn Ngưỡng Mộ ${idolName}`,
+        insightBody: `${reasonSummary[topType]} Thay vì chỉ đứng dưới khán đài cổ vũ, bạn hoàn toàn có thể biến chính những phẩm chất ngưỡng mộ này thành lợi thế cạnh tranh nghề nghiệp ở bậc THPT!`,
+        trapBody: data.trap,
+        jobsTitle: "Top 3 Ngành Nghề Phù Hợp Nhất Với DNA Hâm Mộ Của Bạn",
+        jobs: data.jobs,
+        competencies: data.competencies,
+        ticketCareer: `${data.dnaTitle} • Top: ${data.jobs[0].title}`
+      });
+    });
+
+    // 9. HÀM HIỂN THỊ KẾT QUẢ, CẬP NHẬT TẤM VÉ VÀNG VIP 3D & LƯU DỮ LIỆU KHKT
+    let latestReportText = "";
+    const STORAGE_KEY = "idol_career_khkt_logs_v1";
+
+    function saveResearchLog(entry) {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      logs.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      renderResearchTable();
+    }
+
+    function renderResearchTable() {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const tbody = document.getElementById('researchLogsBody');
+      const totalEl = document.getElementById('statTotalCount');
+      const ratioEl = document.getElementById('statFlowRatio');
+      const topGroupEl = document.getElementById('statTopGroup');
+
+      totalEl.textContent = logs.length;
+
+      if (logs.length === 0) {
+        ratioEl.textContent = "0% / 0%";
+        topGroupEl.textContent = "Chưa có dữ liệu";
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500">Chưa có lượt làm bài test nào được ghi nhận. Hãy hoàn thành bài test ở trên để xem dữ liệu cập nhật trực tiếp!</td></tr>`;
+        return;
+      }
+
+      const flow1Count = logs.filter(l => l.flowType.includes("Luồng 1")).length;
+      const f1Pct = Math.round((flow1Count / logs.length) * 100);
+      const f2Pct = 100 - f1Pct;
+      ratioEl.textContent = `${f1Pct}% Đã có / ${f2Pct}% Chưa có`;
+
+      const groupCounts = {};
+      logs.forEach(l => {
+        groupCounts[l.careerResult] = (groupCounts[l.careerResult] || 0) + 1;
+      });
+      const topCareer = Object.keys(groupCounts).reduce((a, b) => groupCounts[a] >= groupCounts[b] ? a : b);
+      topGroupEl.textContent = topCareer;
+
+      tbody.innerHTML = logs.map(item => `
+        <tr class="hover:bg-slate-800/60 transition">
+          <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${item.timestamp}</td>
+          <td class="py-3 px-4 font-bold text-white">${item.userName}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${item.flowType.includes('Luồng 1') ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'}">
+              ${item.flowType}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-slate-200">${item.idolDetail}</td>
+          <td class="py-3 px-4 font-semibold text-amber-300">${item.careerResult}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportResearchCSV() {
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (logs.length === 0) {
+        alert("Chưa có dữ liệu bài test nào để xuất file CSV!");
+        return;
+      }
+      const headers = ["Thoi gian", "Hoc sinh", "Phan luong", "Than tuong & Ly do", "Dinh huong nghe nghiep"];
+      const rows = logs.map(l => [
+        `"${l.timestamp}"`,
+        `"${l.userName.replace(/"/g, '""')}"`,
+        `"${l.flowType}"`,
+        `"${l.idolDetail.replace(/"/g, '""')}"`,
+        `"${l.careerResult.replace(/"/g, '""')}"`
+      ].join(","));
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "So-Lieu-Thuc-Nghiem-De-Tai-Van-Hoa-Than-Tuong-THPT.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearResearchLogs() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderResearchTable();
+    }
+
+    renderResearchTable();
+
+    function renderResults(res) {
+      flow1Container.classList.add('hidden');
+      flow2Container.classList.add('hidden');
+      testResultSection.classList.remove('hidden');
+
+      document.getElementById('resFlowBadge').textContent = res.flowLabel;
+      document.getElementById('resMainTitle').textContent = res.mainTitle;
+      document.getElementById('resInsightHeading').textContent = res.insightHeading;
+      document.getElementById('resInsightBody').innerHTML = res.insightBody;
+      document.getElementById('resTrapBody').textContent = res.trapBody;
+      document.getElementById('resJobsTitle').textContent = res.jobsTitle;
+
+      // Render Top 3 nghề
+      const jobsContainer = document.getElementById('resJobsContainer');
+      jobsContainer.innerHTML = res.jobs.map((job, index) => `
+        <div class="bg-slate-950/80 border border-amber-400/30 rounded-2xl p-4">
+          <span class="text-[11px] font-bold text-amber-400 uppercase">Gợi ý #0${index + 1}</span>
+          <h5 class="font-bold text-white text-base mt-1">${job.title}</h5>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${job.desc}</p>
+        </div>
+      `).join('');
+
+      // Render 4 nhóm năng lực THPT
+      const compGrid = document.getElementById('resCompetenciesGrid');
+      compGrid.innerHTML = res.competencies.map(c => `
+        <div class="bg-slate-950/80 border border-slate-700/80 hover:border-amber-400/50 rounded-2xl p-4 transition">
+          <div class="font-bold text-amber-300 text-sm mb-1.5">${c.group}</div>
+          <p class="text-xs text-slate-200 leading-relaxed">${c.detail}</p>
+        </div>
+      `).join('');
+
+      // Cập nhật Tấm Vé Vàng VIP 3D
+      const randomCode = `#VIP-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('ticketCode').textContent = randomCode;
+      document.getElementById('ticketUserName').textContent = res.userName;
+      document.getElementById('ticketIdolName').textContent = res.idolName;
+      document.getElementById('ticketCareerGroup').textContent = res.ticketCareer;
+      document.getElementById('ticketTopSkills').textContent =
+        `Năng lực trọng tâm: ${res.competencies.map(c => c.group.replace(/^\d+\.\s*/, '')).join(' • ')}`;
+
+      // Lưu vào bảng dữ liệu thực nghiệm KHKT
+      const now = new Date();
+      const timeStr = `${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ${now.toLocaleDateString('vi-VN')}`;
+      saveResearchLog({
+        timestamp: timeStr,
+        userName: res.userName,
+        flowType: res.flowType,
+        idolDetail: res.idolDetail,
+        careerResult: res.ticketCareer
+      });
+
+      // Tạo nội dung file tải về
+      latestReportText = [
+        "====================================================",
+        "ĐỀ TÀI KHOA HỌC KỸ THUẬT CẤP THPT:",
+        "\"Nghiên cứu ảnh hưởng của văn hoá thần tượng đến định hướng nghề nghiệp của học sinh cấp THPT\"",
+        "Nhóm tác giả: Phan Thị Thuý Nga (11B) & Trần Phương Vy (11B) - Trường THPT Thực Nghiệm",
+        "Giáo viên hướng dẫn (GVHD): Nguyễn Thu Hằng",
+        "====================================================",
+        `Mã Vé VIP: ${randomCode}`,
+        `Học sinh: ${res.userName}`,
+        `Hình mẫu thần tượng: ${res.idolDetail}`,
+        `Phân luồng: ${res.flowLabel}`,
+        `Định hướng trọng tâm: ${res.ticketCareer}`,
+        "",
+        "1. NHẬN ĐỊNH CỘNG HƯỞNG:",
+        res.insightBody.replace(/<[^>]*>?/gm, ''),
+        "",
+        "2. BẪY TÂM LÝ CẦN TRÁNH:",
+        res.trapBody,
+        "",
+        "3. TOP NGÀNH NGHỀ GỢI Ý:",
+        ...res.jobs.map((j, i) => `   - ${j.title}: ${j.desc}`),
+        "",
+        "4. LỘ TRÌNH 4 NHÓM NĂNG LỰC CẦN CHUẨN BỊ TỪ BẬC THPT:",
+        ...res.competencies.map(c => `   * ${c.group}: ${c.detail}`),
+        "===================================================="
+      ].join("\n");
+
+      bindTiltCards();
+      testResultSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Xoay góc nhìn 3D cho Tấm Vé Vàng
+    let ticketAngleIdx = 0;
+    const ticketAngles = [
+      'perspective(1000px) rotateX(6deg) rotateY(-8deg)',
+      'perspective(1000px) rotateX(-5deg) rotateY(8deg)',
+      'perspective(1000px) rotateX(0deg) rotateY(0deg)'
+    ];
+    function tiltTicketRandom() {
+      const card = document.getElementById('vipTicketCard');
+      card.style.transform = ticketAngles[ticketAngleIdx % ticketAngles.length];
+      ticketAngleIdx++;
+    }
+
+    // Tải file hồ sơ định hướng .TXT
+    function downloadTicketTxt() {
+      const blob = new Blob([latestReportText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ve-Dinh-Huong-Nghe-Nghiep-THPT.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const toast = document.getElementById('ticketToast');
+      toast.textContent = "Đã lưu tệp Hồ Sơ Định Hướng Nghề Nghiệp về máy của bạn!";
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    // 10. LỌC BẢN ĐỒ NGHỀ NGHIỆP HẬU TRƯỜNG
+    function filterCareers(category) {
+      document.querySelectorAll('.career-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-slate-950');
+        btn.classList.add('bg-slate-800/90', 'text-slate-300');
+      });
+      event.target.classList.remove('bg-slate-800/90', 'text-slate-300');
+      event.target.classList.add('bg-amber-400', 'text-slate-950');
+
+      document.querySelectorAll('.career-card').forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 11. THANH TIẾN ĐỘ THỬ THÁCH "IDOL MINDSET" 7 NGÀY
+    const checkboxes = document.querySelectorAll('.habit-checkbox');
+    const habitPercent = document.getElementById('habitPercent');
+    const habitProgressBar = document.getElementById('habitProgressBar');
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checkedCount = document.querySelectorAll('.habit-checkbox:checked').length;
+        const percent = Math.round((checkedCount / checkboxes.length) * 100);
+        habitPercent.textContent = `${percent}%`;
+        habitProgressBar.style.width = `${percent}%`;
+      });
+    });
+  </script>
+</body>
+</html>
